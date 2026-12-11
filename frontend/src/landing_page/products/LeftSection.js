@@ -1,9 +1,35 @@
 import React from "react";
 
-function LeftSection() {
+function LeftSection({
+    imageURL,
+    productName,
+    productDescription,
+    tryDemo,
+    learnMore,
+    googlePlay,
+    appStore,
+}) {
     return (
-        <h1>LeftSection</h1>
-    ); 
-}
+        <div className="container">
+            <div className="row p-3">
+                <div className="col-6 p-5">
+                    <img src={imageURL} />
+                </div>
+                <div className="col-6 p-5">
+                    <h1>{productName}</h1>
+                    <p>{productDescription}</p>
+                    <div className="mb-5">
+                    <a href={tryDemo}>Try Demo</a>
+                    <a href={learnMore} style={{ marginLeft: '80px' }}>Learn More</a>
+                    </div>
+                    <div className="mt-5">
+                    <a href={googlePlay}><img src="media/images/googlePlayBadge.svg" alt="Google Play" /></a>
+                    <a href={appStore} style={{ marginLeft: '50px' }} ><img src="media/images/appstoreBadge.svg" alt="App Store" /></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+            ); 
+    }
 
-export default LeftSection;  
+            export default LeftSection;
