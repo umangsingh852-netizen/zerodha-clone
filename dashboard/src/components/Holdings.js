@@ -8,11 +8,16 @@ const Holdings = () => {
   const [allHoldings, setAllHoldings] = useState([]);
 
   useEffect(() => {
-    axios.get("http://localhost:3002/allHoldings").then((res) => {
-      // console.log(res.data);
+  axios
+    .get("http://localhost:3002/allHoldings")
+    .then((res) => {
+      console.log(res.data);
       setAllHoldings(res.data);
+    })
+    .catch((err) => {
+      console.error("Error fetching holdings:", err);
     });
-  }, []);
+}, []);
 
   // const labels = ['January', 'February', 'March', 'April', 'May', 'June', 'July'];
   const labels = allHoldings.map((subArray) => subArray["name"]);
