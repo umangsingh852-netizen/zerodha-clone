@@ -11,6 +11,7 @@ import SupportPage from './landing_page/support/SupportPage';
 import NotFound from './landing_page/NotFound';
 import Navbar from './landing_page/Navbar'; 
 import Footer from './landing_page/Footer';
+import Login from './landing_page/auth/Login';
 import 'react-toastify/dist/ReactToastify.css';
 
 
@@ -25,6 +26,7 @@ root.render(
       <Route path="/product" element={<ProductPage />}></Route>
       <Route path="/pricing" element={<PricingPage />}></Route>
       <Route path="/support" element={<SupportPage />}></Route>
+      <Route path="/login" element={<Login />}></Route>
       <Route path="*" element={<NotFound />}></Route>
     </Routes>
   <Footer />

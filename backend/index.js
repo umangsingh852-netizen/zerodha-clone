@@ -17,8 +17,16 @@ const uri = process.env.MONGO_URL;
 
 const app = express();
 
-app.use(cors());
-app.use(bodyParser.json());
+app.use(
+  cors({
+    origin: ["http://localhost:3000", "http://localhost:3001"],
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true,
+  })
+);
+app.use(cookieParser());
+app.use(express.json());
+app.use("/", authRoute);
 
 // app.get("/addHoldings", async(req, res) =>{
 //     let tempHoldings=[
@@ -224,24 +232,4 @@ mongoose
 
 app.listen(PORT, () => {
   console.log(`Server is listening on port ${PORT}`);
-});
-
-app.use(
-  cors({
-    origin: ["http://localhost:3002"],
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    credentials: true,
-  })
-);
-app.use(cookieParser());
-
-app.use(express.json());
-
-app.use("/", authRoute);
-
-
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-    mongoose.connect(uri);
-    console.log("DB Connected");
 });

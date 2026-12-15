@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import LogoutButton from "./LogoutButton";
 
 import { Link } from "react-router-dom";
 
@@ -94,6 +95,7 @@ const Menu = () => {
           <div className="avatar">ZU</div>
           <p className="username">USERID</p>
         </div>
+        <LogoutButton />
       </div>
     </div>
   );

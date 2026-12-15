@@ -48,4 +48,9 @@ module.exports.Login = async (req, res, next) => {
   } catch (error) {
     console.error(error);
   }
-}
+};
+
+module.exports.Logout = (req, res) => {
+  res.clearCookie("token");
+  res.status(200).json({ success: true, message: "Logged out successfully" });
+};
