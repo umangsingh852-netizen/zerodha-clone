@@ -19,11 +19,17 @@ const app = express();
 
 app.use(
   cors({
-    origin: ["http://localhost:3000", "http://localhost:3001"],
+    origin: [
+      "http://localhost:3000",
+      "http://localhost:3001",
+      "https://zerodha-frontend-virid.vercel.app",
+      "https://zerodha-dashboard-kappa-ten.vercel.app",
+    ],
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
   })
 );
+
 app.use(cookieParser());
 app.use(express.json());
 app.use("/", authRoute);
@@ -234,4 +240,4 @@ app.listen(PORT, "0.0.0.0", () => {
   console.log(`Server is listening on port ${PORT}`);
 });
 
-module.exports = app;
+module.exports = app; 
