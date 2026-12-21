@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios, { all } from "axios";
 import { VerticalGraph } from "./VerticalGraph";
 
+const API_URL = process.env.REACT_APP_API_URL;
 // import { holdings } from "../data/data";
 
 const Holdings = () => {
@@ -9,7 +10,7 @@ const Holdings = () => {
 
   useEffect(() => {
   axios
-    .get("http://localhost:3002/allHoldings")
+    .get(API_URL + "/allHoldings")
     .then((res) => {
       console.log(res.data);
       setAllHoldings(res.data);

@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
-const API_URL = "http://localhost:3002";
-const FRONTEND_URL = "http://localhost:3000";
+const API_URL = process.env.REACT_APP_API_URL;
+const FRONTEND_URL = process.env.REACT_APP_FRONTEND_URL;
 
 function AuthGuard({ children }) {
   const [allowed, setAllowed] = useState(false);
